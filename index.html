@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heidi-Jubiläum: Drei Daten im Überblick</title>
+<style>
+/* GRF web fonts - zentral im Repository grf-fonts (GitHub Pages) */
+@font-face {
+  font-family: "CircularGraubuendenWeb";
+  src: url("https://graubuendenferien-sudo.github.io/grf-fonts/CirculargraubuendenWeb-Book.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "CircularGraubuendenWeb";
+  src: url("https://graubuendenferien-sudo.github.io/grf-fonts/CirculargraubuendenWeb-Bold.woff2") format("woff2");
+  font-weight: 600 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "TheMix";
+  src: url("https://graubuendenferien-sudo.github.io/grf-fonts/TheMix_500_.woff2") format("woff2");
+  font-weight: 400 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "TheMix";
+  src: url("https://graubuendenferien-sudo.github.io/grf-fonts/TheMix_700_.woff2") format("woff2");
+  font-weight: 600 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* GRF Evolution Styleguide – Granit-Familie */
+  --granit: #79775F;
+  --granit-hover: #666450;
+  --grf-black: #191813;
+  --grf-black-80: #474642;
+  --font-circular: "CircularGraubuendenWeb", "Circular Std", "CircularStd", "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mix: "TheMix", "TheMixOsF", "TheMix Plain", "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+}
+
+html, body { margin: 0; padding: 0; height: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-circular);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--grf-black);
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible { outline: 2px solid var(--granit-hover); outline-offset: 2px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px 16px 32px; overflow-x: hidden; }
+
+/* Topline + Titel (Styleguide) */
+.page-intro { margin: 0 0 24px; }
+.topline {
+  margin: 0;
+  color: var(--grf-black);
+  font-family: var(--font-circular);
+  font-size: clamp(32px, 9vw, 40px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.24;
+}
+.title {
+  margin: 2px 0 0;
+  color: var(--grf-black);
+  font-family: var(--font-mix);
+  font-size: clamp(30px, 8vw, 36px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* Themen: Mobile eine Spalte mit horizontalen Trennern, Jahreszahl über der Beschreibung */
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
+.fact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 0 24px;
+}
+.fact::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--granit); transform-origin: left center; }
+.fact:nth-child(1) { --i: 0; }
+.fact:nth-child(2) { --i: 1; }
+.fact:nth-child(3) { --i: 2; }
+.fact dt {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.fact dd {
+  order: -1;                       /* Jahreszahl visuell oben, im Code bleibt die Beschreibung zuerst */
+  margin: 0;
+  color: var(--grf-black);
+  font-family: var(--font-mix);
+  font-weight: 400;
+  font-size: clamp(40px, 11vw, 48px);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* Desktop: drei Spalten mit vertikalen Trennern zwischen den Themen */
+@media (min-width: 761px) {
+  .wrap { padding: 32px 24px 40px; }
+  .page-intro { margin-bottom: 32px; }
+  .topline { font-size: clamp(32px, 3.6vw, 42px); }
+  .title { font-size: clamp(32px, 3.5vw, 40px); }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; }
+  .fact { padding: 8px 32px; }
+  .fact:first-child { padding-left: 0; }
+  .fact:last-child { padding-right: 0; }
+  .fact::before { top: 0; bottom: 0; left: 0; right: auto; width: 1px; height: auto; transform-origin: center top; }
+  .fact:first-child::before { display: none; }
+  .fact dd { font-size: clamp(44px, 5vw, 64px); }
+}
+
+/* Eröffnungsanimation (nur ohne «reduzierte Bewegung») */
+@media (prefers-reduced-motion: no-preference) {
+  .anim .page-intro { opacity: 0; transform: translateY(12px); }
+  .anim .fact::before { transform: scaleX(0); }
+  .anim .fact dt { opacity: 0; transform: translateY(8px); }
+  .anim .fact dd { opacity: 0; transform: translateY(14px); }
+  .go .page-intro { animation: rise .6s cubic-bezier(.2, .7, .2, 1) forwards; }
+  .go .fact::before { animation: line .9s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(.3s + var(--i) * .15s); }
+  .go .fact dd { animation: rise .65s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(.4s + var(--i) * .15s); }
+  .go .fact dt { animation: rise .6s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(.55s + var(--i) * .15s); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+  .anim .fact::before { transform: scaleY(0); }
+  .go .fact::before { animation-name: lineV; }
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes line { to { transform: scaleX(1); } }
+@keyframes lineV { to { transform: scaleY(1); } }
+</style>
+<noscript><style>
+.anim .page-intro, .anim .fact dt, .anim .fact dd { opacity: 1; transform: none; }
+.anim .fact::before { transform: none; }
+</style></noscript>
+</head>
+<body>
+<main class="wrap anim" id="app">
+
+  <header class="page-intro">
+    <p class="topline" data-i18n="topline">Heidi und Johanna Spyri.</p>
+    <h1 class="title" data-i18n="title">Drei Jubiläen im Überblick</h1>
+  </header>
+
+  <dl class="facts">
+    <div class="fact">
+      <dt data-i18n="t1">Das Heidi- und Johanna-Spyri-Archiv wird Teil des internationalen UNESCO-Register «Memory of the World».</dt>
+      <dd>2023</dd>
+    </div>
+    <div class="fact">
+      <dt data-i18n="t2">Graubünden feiert den 200. Geburtstag der Schriftstellerin Johanna Spyri.</dt>
+      <dd>2027</dd>
+    </div>
+    <div class="fact">
+      <dt data-i18n="t3">Die Erstausgabe von «Heidis Lehr- und Wanderjahre» wird 150 Jahre alt.</dt>
+      <dd>2030</dd>
+    </div>
+  </dl>
+
+</main>
+
+<script>
+/* Sprache über die URL steuern, z. B. ?lang=fr (de|en|fr|it).
+   Ohne Parameter wird die Sprache aus dem Pfad der einbettenden Seite erkannt (/en/, /fr/, /it/),
+   falls der Browser ihn weitergibt; sonst Deutsch. */
+(function () {
+  var SUPPORTED = ['de', 'en', 'fr', 'it'];
+  var params = new URLSearchParams(window.location.search);
+
+  function detectLang() {
+    var p = (params.get('lang') || '').toLowerCase().slice(0, 2);
+    if (SUPPORTED.indexOf(p) !== -1) return p;
+    var m = (document.referrer || '').match(/^https?:\/\/[^\/]+\/(de|en|fr|it)(?:[\/?#]|$)/i);
+    if (m) return m[1].toLowerCase();
+    return 'de';
+  }
+  var lang = detectLang();
+
+  var T = {
+    de: {
+      doc: 'Heidi-Jubiläum: Drei Daten im Überblick',
+      topline: 'Heidi und Johanna Spyri.',
+      title: 'Drei Jubiläen im Überblick',
+      t1: 'Das Heidi- und Johanna-Spyri-Archiv wird Teil des internationalen UNESCO-Register «Memory of the World».',
+      t2: 'Graubünden feiert den 200. Geburtstag der Schriftstellerin Johanna Spyri.',
+      t3: 'Die Erstausgabe von «Heidis Lehr- und Wanderjahre» wird 150 Jahre alt.'
+    },
+    en: {
+      doc: 'Heidi anniversary: three dates at a glance',
+      topline: 'Heidi and Johanna Spyri.',
+      title: 'Three anniversaries at a glance',
+      t1: 'The Heidi and Johanna Spyri archive becomes part of UNESCO’s international “Memory of the World” Register.',
+      t2: 'Graubünden celebrates the 200th birthday of the author Johanna Spyri.',
+      t3: 'The first edition of “Heidi’s Years of Learning and Travel” turns 150 years old.'
+    },
+    fr: {
+      doc: 'Anniversaire de Heidi : trois dates en un coup d’œil',
+      topline: 'Heidi et Johanna Spyri.',
+      title: 'Trois anniversaires en un coup d’œil',
+      t1: 'Les archives de Heidi et de Johanna Spyri rejoignent le registre international «Mémoire du monde» de l’UNESCO.',
+      t2: 'Les Grisons fêtent le 200e anniversaire de l’écrivaine Johanna Spyri.',
+      t3: 'La première édition de «Heidi – Années d’apprentissage et de voyage» a 150 ans.'
+    },
+    it: {
+      doc: 'Anniversario di Heidi: tre date a colpo d’occhio',
+      topline: 'Heidi e Johanna Spyri.',
+      title: 'Tre anniversari a colpo d’occhio',
+      t1: 'L’archivio di Heidi e di Johanna Spyri entra a far parte del registro internazionale UNESCO «Memoria del mondo».',
+      t2: 'I Grigioni festeggiano il 200° compleanno della scrittrice Johanna Spyri.',
+      t3: 'La prima edizione di «Heidi. Anni di apprendistato e di viaggio» compie 150 anni.'
+    }
+  }[lang];
+
+  document.documentElement.lang = lang;
+  document.title = T.doc;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+    var s = T[el.getAttribute('data-i18n')];
+    if (s !== undefined) el.textContent = s;
+  });
+})();
+</script>
+<script>
+/* Eröffnungsanimation: Linien zeichnen sich ein, Inhalte blenden auf. */
+(function () {
+  var main = document.getElementById('app');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!main || reduce) { if (main) main.className = 'wrap'; return; }
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    main.className = 'wrap anim go';
+  }
+  /* Start, sobald die Schriften geladen sind (max. 700 ms warten) */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(start);
+    setTimeout(start, 700);
+  } else {
+    start();
+  }
+})();
+</script>
+<script>
+/* ===== GRF Auto-Height Sender – NICHT VERÄNDERN ===== */
+(function () {
+  var lastHeight = 0, scheduled = false;
+  function getHeight() {
+    var b = document.body;
+    if (!b) return 0;
+    return Math.ceil(Math.max(b.scrollHeight, b.offsetHeight, b.getBoundingClientRect().height));
+  }
+  function send() {
+    scheduled = false;
+    var h = getHeight();
+    if (h > 0 && Math.abs(h - lastHeight) > 1) {   // nur echte Änderungen senden, kein Loop
+      lastHeight = h;
+      window.parent.postMessage({ height: h }, '*');
+    }
+  }
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    (window.requestAnimationFrame || setTimeout)(send);
+  }
+  window.addEventListener('load', schedule);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('orientationchange', function () { setTimeout(schedule, 300); });
+  document.addEventListener('click', function () { setTimeout(schedule, 100); }, true);
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(document.body, {
+      childList: true, subtree: true, attributes: true, characterData: true
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  [100, 500, 1500].forEach(function (t) { setTimeout(schedule, t); });
+  schedule();
+})();
+</script>
+</body>
+</html>
